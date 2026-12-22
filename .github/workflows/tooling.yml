@@ -319,23 +319,28 @@ jobs:
           compression-level: 0
           retention-days: 14
 
+  # In Fedora, because Ubuntu 24.04's Flatpak doesn't know --device=input yet (gamepads).
+  # Flatpak makes its own sandboxes, which a container only allows with --privileged.
   flatpak:
     name: Linux package (flatpak)
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
+    container:
+      image: fedora:44
+      options: --privileged
     timeout-minutes: 45
     steps:
+      - name: Install Flatpak and the SDK
+        run: |
+          dnf install --assumeyes flatpak git make python3
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user --noninteractive flathub org.freedesktop.Sdk//26.08 org.freedesktop.Platform//26.08
+
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # Ubuntu 24.04 keeps programs without a profile from making user namespaces.
-      - name: Install Flatpak and the SDK
-        run: |
-          sudo apt-get update
-          sudo apt-get install --yes flatpak
-          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-          flatpak install --user --noninteractive flathub org.freedesktop.Sdk//26.08 org.freedesktop.Platform//26.08
+      - name: Trust the checkout
+        run: git config --global --add safe.directory "$PWD"
 
       - name: Build the bundle
         run: make linux-flatpak
