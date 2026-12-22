@@ -167,11 +167,17 @@ bool fill_certificate(X509 *certificate, EVP_PKEY *key, std::uint32_t address,
 
     char text[16];
     format_address(text, address);
-    X509_NAME *name = X509_get_subject_name(certificate);
-    if (!serial || X509_set_version(certificate, X509_VERSION_3) != 1 ||
+    // A name of our own, copied into the certificate: OpenSSL 4 no longer lets the
+    // certificate's be changed in place.
+    X509_NAME *name = X509_NAME_new();
+    const bool named =
+        name != nullptr &&
         X509_NAME_add_entry_by_txt(name, "CN", MBSTRING_ASC,
-                                   reinterpret_cast<const unsigned char *>(text), -1, -1, 0) != 1 ||
-        X509_set_issuer_name(certificate, name) != 1 ||
+                                   reinterpret_cast<const unsigned char *>(text), -1, -1, 0) == 1 &&
+        X509_set_subject_name(certificate, name) == 1 &&
+        X509_set_issuer_name(certificate, name) == 1;
+    X509_NAME_free(name);
+    if (!serial || !named || X509_set_version(certificate, X509_VERSION_3) != 1 ||
         X509_time_adj_ex(X509_getm_notBefore(certificate), 0, -kBeforeSeconds, &now) == nullptr ||
         X509_time_adj_ex(X509_getm_notAfter(certificate), kDays, 0, &now) == nullptr ||
         X509_set_pubkey(certificate, key) != 1)
