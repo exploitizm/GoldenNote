@@ -1,0 +1,23 @@
+#TITLE:Paper Lanterns
+#ARTIST:The Placeholder Band
+#language:English
+#Year:2024
+#CREATOR:fixture-writer
+#COMMENT:Original PS5Karoke test chart; made-up lyrics and metadata.
+#BPM:300
+#GAP:1000
+: 0 4 0 Lan
+: 4 4 2 terns
+* 8 8 4  glow
+- 18
+F 20 4 0 Hey,
+R 24 2 0  tick
+G 26 2 0  tock
+: 28 6 7  shi
+: 34 2 5 ~
+: 36 4 3 ~ne
+- 42
+: 44 8 -2 Home
+E
+: 99 1 0 after the end
+not a chart line

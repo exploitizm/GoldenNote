@@ -1,0 +1,14 @@
+#TITLE:Stairs Up
+#ARTIST:Fixture Relative
+#COMMENT:Original PS5Karoke test chart; made-up lyrics and metadata.
+#BPM:200
+#GAP:2000
+#RELATIVE:yes
+: 0 4 0 Step
+: 4 4 2  one
+- 10 12
+: 0 4 4 Step
+: 4 4 5  two
+- 10 10
+: 0 8 7 Top
+E

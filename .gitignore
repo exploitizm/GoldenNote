@@ -1,0 +1,31 @@
+# ps5-native-app-boilerplate - Generated and local-only file exclusions.
+# Copyright (C) 2026 BlackBearReloaded
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+.local/
+/.deps
+results/
+.env
+__pycache__/
+*.pyc
+build/
+dist/
+**/bin/
+**/obj/
+.vs/
+.idea/
+*.user
+*.suo
+*.log
+*.elf
+*.self
+*.sprx
+*.prx
+*.pkg
+/.hostdeps
+# Built from tooling/stubs/*.c by tools/build-import-stubs.sh.
+tooling/stubs/*.so
+# The room server's own Node, packages and local state (server/README.md).
+/server/.tools/
+/server/node_modules/
+/server/.wrangler/

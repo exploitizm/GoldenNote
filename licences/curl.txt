@@ -1,0 +1,53 @@
+COPYRIGHT AND PERMISSION NOTICE
+
+Copyright (c) 1996 - 2025, Daniel Stenberg, <daniel@haxx.se>, and many
+contributors, see the THANKS file.
+
+All rights reserved.
+
+Permission to use, copy, modify, and distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright
+notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF THIRD PARTY RIGHTS. IN
+NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE
+OR OTHER DEALINGS IN THE SOFTWARE.
+
+Except as contained in this notice, the name of a copyright holder shall not
+be used in advertising or otherwise to promote the sale, use or other dealings
+in this Software without prior written authorization of the copyright holder.
+
+
+------------------------------------------------------------------------------
+
+lib/md4.c and lib/md5.c hold code with this notice:
+
+When no other crypto library is available, or the crypto library does not
+support MD4, we use this code segment this implementation of it
+
+This is an OpenSSL-compatible implementation of the RSA Data Security, Inc.
+MD4 Message-Digest Algorithm (RFC 1320).
+
+Homepage:
+ https://openwall.info/wiki/people/solar/software/public-domain-source-code/md4
+
+Author:
+Alexander Peslyak, better known as Solar Designer <solar at openwall.com>
+
+This software was written by Alexander Peslyak in 2001. No copyright is
+claimed, and the software is hereby placed in the public domain. In case
+this attempt to disclaim copyright and place the software in the public
+domain is deemed null and void, then the software is Copyright (c) 2001
+Alexander Peslyak and it is hereby released to the general public under the
+following terms:
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted.
+
+There is ABSOLUTELY NO WARRANTY, express or implied.
+
+(This is a heavily cut-down "BSD license".)

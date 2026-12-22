@@ -1,0 +1,16 @@
+#TITLE:Broken Things
+#ARTIST:Fixture Breaker
+#BPM:abc
+#BPM:180
+#GAP 500
+: 0 4 0 Fine
+: 4 x 2 bad
+* 8 4
+X 12 4 1 odd
+-
+- 16
+- 17
+P0
+: 18 -2 0 neg
+Hello there
+: 20 4 0 end

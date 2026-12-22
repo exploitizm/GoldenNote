@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=GoldenNote
+Comment=Sing karaoke with live pitch scoring
+Exec=goldennote
+Icon=goldennote
+Terminal=false
+Categories=Game;Music;
+Keywords=karaoke;singing;microphone;

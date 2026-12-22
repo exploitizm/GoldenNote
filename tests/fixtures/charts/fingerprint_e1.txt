@@ -1,0 +1,13 @@
+#TITLE:Example One
+#ARTIST:Fixture Fingerprint
+#COMMENT:Original PS5Karoke test chart; made-up lyrics and metadata.
+#VIDEO:v=PKfpExampl1
+#BPM:300
+#GAP:1000
+: 0 4 0 One
+: 4 4 2  note
+* 8 8 4  more
+- 18
+: 20 4 -3 And
+: 24 4 12  out
+E

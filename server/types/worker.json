@@ -1,0 +1,5 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": { "types": ["@cloudflare/workers-types"] },
+  "files": ["../src/index.ts", "../tests/runtime/counting-worker.ts"]
+}

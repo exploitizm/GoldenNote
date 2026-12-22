@@ -1,0 +1,7 @@
+﻿#TITLE:Ünïcode Fixture
+#ARTIST:Fixture Straße
+#COMMENT:Original PS5Karoke test chart; made-up lyrics and metadata.
+#BPM:120
+: 0 4 0 日本
+: 4 4 2  groß
+E

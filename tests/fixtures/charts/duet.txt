@@ -1,0 +1,23 @@
+#TITLE:Two Kettles
+#ARTIST:Fixture Duo
+#COMMENT:Original PS5Karoke test chart; made-up lyrics and metadata.
+#BPM:240
+#GAP:500
+#P1:Ada
+#P2:Bo
+P1
+: 0 4 0 Pour
+: 4 4 2  me
+- 10
+: 12 4 4 tea
+- 18
+P2
+: 16 4 7 Steam
+: 20 4 5  rising
+- 26
+: 28 2 3 hiss
+- 32
+P3
+: 40 4 0 Both
+: 44 4 0  now
+E

@@ -1,0 +1,391 @@
+{
+  "contents": {
+    "tvBrowseRenderer": {
+      "content": {
+        "tvSurfaceContentRenderer": {
+          "content": {
+            "sectionListRenderer": {
+              "contents": [
+                {
+                  "shelfRenderer": {
+                    "headerRenderer": {
+                      "shelfHeaderRenderer": {
+                        "title": {
+                          "runs": [
+                            {
+                              "text": "Recommended"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "content": {
+                      "horizontalListRenderer": {
+                        "items": [
+                          {
+                            "tileRenderer": {
+                              "contentId": "tilevideo01",
+                              "contentType": "TILE_CONTENT_TYPE_VIDEO",
+                              "header": {
+                                "tileHeaderRenderer": {
+                                  "thumbnail": {
+                                    "thumbnails": [
+                                      {
+                                        "url": "https://i.ytimg.com/vi/tilevideo01/mqdefault.jpg",
+                                        "width": 320
+                                      },
+                                      {
+                                        "url": "https://i.ytimg.com/vi/tilevideo01/hqdefault.jpg",
+                                        "width": 480
+                                      }
+                                    ]
+                                  },
+                                  "thumbnailOverlays": [
+                                    {
+                                      "thumbnailOverlayTimeStatusRenderer": {
+                                        "text": {
+                                          "simpleText": "23:52"
+                                        },
+                                        "style": "DEFAULT"
+                                      }
+                                    },
+                                    {
+                                      "thumbnailOverlayResumePlaybackRenderer": {
+                                        "percentDurationWatched": 40
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              "metadata": {
+                                "tileMetadataRenderer": {
+                                  "title": {
+                                    "simpleText": "A Shed Without Nails"
+                                  },
+                                  "lines": [
+                                    {
+                                      "lineRenderer": {
+                                        "items": [
+                                          {
+                                            "lineItemRenderer": {
+                                              "text": {
+                                                "runs": [
+                                                  {
+                                                    "text": "Delta Kanal"
+                                                  }
+                                                ]
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "lineRenderer": {
+                                        "items": [
+                                          {
+                                            "lineItemRenderer": {
+                                              "text": {
+                                                "simpleText": ""
+                                              }
+                                            }
+                                          },
+                                          {
+                                            "lineItemRenderer": {
+                                              "text": {
+                                                "simpleText": "832K views"
+                                              }
+                                            }
+                                          },
+                                          {
+                                            "lineItemRenderer": {
+                                              "text": {
+                                                "simpleText": "•"
+                                              }
+                                            }
+                                          },
+                                          {
+                                            "lineItemRenderer": {
+                                              "text": {
+                                                "simpleText": "9 days ago"
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              "onSelectCommand": {
+                                "watchEndpoint": {
+                                  "videoId": "tilevideo01"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "tileRenderer": {
+                              "contentId": "RDmixvideo001",
+                              "contentType": "TILE_CONTENT_TYPE_PLAYLIST",
+                              "header": {
+                                "tileHeaderRenderer": {
+                                  "thumbnail": {
+                                    "thumbnails": [
+                                      {
+                                        "url": "https://i.ytimg.com/vi/mixvideo001/hqdefault.jpg?sqp=abc",
+                                        "width": 480,
+                                        "height": 270
+                                      }
+                                    ]
+                                  },
+                                  "thumbnailOverlays": [
+                                    {
+                                      "thumbnailOverlayTimeStatusRenderer": {
+                                        "text": {
+                                          "runs": [
+                                            {
+                                              "text": "Mix"
+                                            }
+                                          ]
+                                        },
+                                        "style": "DEFAULT"
+                                      }
+                                    },
+                                    {
+                                      "thumbnailOverlayStackingEffectRenderer": {}
+                                    }
+                                  ]
+                                }
+                              },
+                              "metadata": {
+                                "tileMetadataRenderer": {
+                                  "title": {
+                                    "simpleText": "A mix"
+                                  },
+                                  "lines": [
+                                    {
+                                      "lineRenderer": {
+                                        "items": [
+                                          {
+                                            "lineItemRenderer": {
+                                              "text": {
+                                                "simpleText": "Band, Singer, and more"
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              "onSelectCommand": {
+                                "watchEndpoint": {
+                                  "videoId": "mixvideo001",
+                                  "playlistId": "RDmixvideo001"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "tileRenderer": {
+                              "contentId": "PLnowatchendpoint",
+                              "contentType": "TILE_CONTENT_TYPE_PLAYLIST",
+                              "metadata": {
+                                "tileMetadataRenderer": {
+                                  "title": {
+                                    "simpleText": "A playlist without a first video"
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "tileRenderer": {
+                              "contentId": "UCchannel000000000000",
+                              "contentType": "TILE_CONTENT_TYPE_CHANNEL",
+                              "metadata": {
+                                "tileMetadataRenderer": {
+                                  "title": {
+                                    "simpleText": "A channel"
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "adSlotRenderer": {
+                              "tileRenderer": {
+                                "contentId": "adadadadad1",
+                                "contentType": "TILE_CONTENT_TYPE_VIDEO",
+                                "metadata": {
+                                  "tileMetadataRenderer": {
+                                    "title": {
+                                      "simpleText": "An ad"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        ],
+                        "continuations": [
+                          {
+                            "nextContinuationData": {
+                              "continuation": "row-more"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "reelShelfRenderer": {
+                    "title": {
+                      "simpleText": "Shorts"
+                    },
+                    "items": [
+                      {
+                        "tileRenderer": {
+                          "contentId": "shortshort1",
+                          "contentType": "TILE_CONTENT_TYPE_VIDEO",
+                          "metadata": {
+                            "tileMetadataRenderer": {
+                              "title": {
+                                "simpleText": "A short"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "shelfRenderer": {
+                    "headerRenderer": {
+                      "shelfHeaderRenderer": {
+                        "avatarLockup": {
+                          "avatarLockupRenderer": {
+                            "title": {
+                              "runs": [
+                                {
+                                  "text": "Live now"
+                                }
+                              ]
+                            },
+                            "size": "AVATAR_LOCKUP_SIZE_SMALL"
+                          }
+                        }
+                      }
+                    },
+                    "content": {
+                      "horizontalListRenderer": {
+                        "items": [
+                          {
+                            "tileRenderer": {
+                              "contentId": "tilelive001",
+                              "contentType": "TILE_CONTENT_TYPE_VIDEO",
+                              "header": {
+                                "tileHeaderRenderer": {
+                                  "thumbnail": {
+                                    "thumbnails": [
+                                      {
+                                        "url": "https://i.ytimg.com/vi/tilelive001/hqdefault.jpg"
+                                      }
+                                    ]
+                                  },
+                                  "thumbnailOverlays": [
+                                    {
+                                      "thumbnailOverlayTimeStatusRenderer": {
+                                        "text": {
+                                          "simpleText": "LIVE"
+                                        },
+                                        "style": "LIVE"
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              "metadata": {
+                                "tileMetadataRenderer": {
+                                  "title": {
+                                    "simpleText": "A live stream"
+                                  },
+                                  "lines": [
+                                    {
+                                      "lineRenderer": {
+                                        "items": [
+                                          {
+                                            "lineItemRenderer": {
+                                              "text": {
+                                                "simpleText": "Some Channel"
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "lineRenderer": {
+                                        "items": [
+                                          {
+                                            "lineItemRenderer": {
+                                              "text": {
+                                                "simpleText": "1.2K watching"
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              "onSelectCommand": {
+                                "watchEndpoint": {
+                                  "videoId": "tilelive001"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "tileRenderer": {
+                              "contentId": "tilevideo01",
+                              "contentType": "TILE_CONTENT_TYPE_VIDEO",
+                              "metadata": {
+                                "tileMetadataRenderer": {
+                                  "title": {
+                                    "simpleText": "A Shed Without Nails"
+                                  }
+                                }
+                              },
+                              "onSelectCommand": {
+                                "watchEndpoint": {
+                                  "videoId": "tilevideo01"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ],
+              "continuations": [
+                {
+                  "nextContinuationData": {
+                    "continuation": "tv-next"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

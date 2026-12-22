@@ -1,0 +1,15 @@
+# ThreadSanitizer cannot see the atomics inside system libraries that were built
+# without it, and takes their hand-overs between threads for races. This ignores
+# the memcpy, free and lock calls those libraries make themselves. What the game
+# does, and every use of an FFmpeg context (stress.cpp), is still checked.
+called_from_lib:libcrypto.so
+called_from_lib:libssl.so
+called_from_lib:libcurl.so
+called_from_lib:libcurl-gnutls.so
+called_from_lib:libgnutls.so
+called_from_lib:libnettle.so
+called_from_lib:libhogweed.so
+called_from_lib:libavcodec.so
+called_from_lib:libavformat.so
+called_from_lib:libavutil.so
+called_from_lib:libswscale.so

@@ -1,0 +1,511 @@
+# youtube-tv - Lint, test, build, and publish a release for each new version.
+# Copyright (C) 2026 BlackBearReloaded
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+name: Build
+
+on:
+  # A build on main is started by hand (Run workflow): pushes to main build nothing.
+  push:
+    tags:
+      - "[0-9][0-9].[0-9][0-9][0-9].[0-9][0-9][0-9]"
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      snapshot:
+        description: "Also publish this run's compiler cache as the build-cache snapshot (run it on main)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Lint, build, and package
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      release: ${{ steps.version.outputs.release }}
+    timeout-minutes: 75
+    env:
+      CCACHE_DIR: ${{ github.workspace }}/.deps/ccache
+      CCACHE_MAXSIZE: 500M
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.13"
+
+      - name: Install native toolchain
+        run: |
+          sudo apt-get update
+          # libcurl4-openssl-dev: the host builds (unit tests, snapshots, smoke)
+          # compile host/http_host.cpp against <curl/curl.h>.
+          sudo apt-get install --yes clang-18 clang-format-18 clang-tidy-18 libclang-rt-18-dev lld-18 make meson nasm ninja-build ccache pkg-config tar unzip wget cmake zlib1g-dev libcurl4-openssl-dev libssl-dev
+
+      - name: Restore dependencies
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: |
+            .deps/native
+            .deps/test
+            .deps/pacbrew
+            .deps/ps5-opengl
+          key: deps-${{ runner.os }}-${{ runner.arch }}-ubuntu24-python313-${{ hashFiles('tools/setup-*-dependencies.sh', 'tools/fetch-opengl-sdk.sh') }}
+
+      - name: Restore compiler cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: .deps/ccache
+          key: ccache-${{ runner.os }}-${{ runner.arch }}-clang18-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            ccache-${{ runner.os }}-${{ runner.arch }}-clang18-
+
+      # GitHub drops a cache nobody used for a week, and a pull request only sees main's. When
+      # nothing was restored, start from the snapshot kept as a file of the build-cache release;
+      # a manual run on main with "snapshot" ticked replaces that file (build-cache.yml).
+      - name: Fetch the compiler cache snapshot
+        run: |
+          if [ -z "$(ls -A "$CCACHE_DIR" 2>/dev/null)" ]; then
+            url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/build-cache/ccache-clang18.tar"
+            if curl -fsSL --retry 3 -o "$RUNNER_TEMP/ccache-clang18.tar" "$url"; then
+              mkdir -p "$CCACHE_DIR"
+              tar -xf "$RUNNER_TEMP/ccache-clang18.tar" -C "$CCACHE_DIR"
+              rm "$RUNNER_TEMP/ccache-clang18.tar"
+              echo "::notice title=Compiler cache::Started from the build-cache snapshot."
+            fi
+          fi
+
+      - name: Configure parallel compilation
+        run: |
+          echo "BUILD_JOBS=$(nproc)" >> "$GITHUB_ENV"
+          echo "USE_CCACHE=1" >> "$GITHUB_ENV"
+          ccache --zero-stats
+
+      - name: Read app identity and version
+        id: version
+        shell: bash
+        run: |
+          metadata=$(python3 -c 'import json; p=json.load(open("sce_sys/param.json")); print(p["titleId"], p["contentVersion"])')
+          read -r title_id content_version <<< "$metadata"
+          [[ $title_id =~ ^PPSA[0-9]{5}$ ]] || exit 2
+          [[ $content_version =~ ^[0-9]{2}\.[0-9]{3}\.[0-9]{3}$ ]] || exit 2
+          if [[ $GITHUB_REF_TYPE == tag && $GITHUB_REF_NAME != "$content_version" ]]; then
+            echo "Release tag must exactly match param.json contentVersion: $content_version" >&2
+            exit 2
+          fi
+          echo "TITLE_ID=$title_id" >> "$GITHUB_ENV"
+          echo "CONTENT_VERSION=$content_version" >> "$GITHUB_ENV"
+          # Only a version tag publishes a release; a run started by hand just builds.
+          release=false
+          if [[ $GITHUB_REF_TYPE == tag ]]; then
+            release=true
+          fi
+          echo "version=$content_version" >> "$GITHUB_OUTPUT"
+          echo "release=$release" >> "$GITHUB_OUTPUT"
+          echo "Release this build: $release ($content_version)"
+
+      # A pull request's build is named by its number and its own commit, on the
+      # artifact and inside the app folder; the version
+      # in param.json stays the release's.
+      - name: Name this build
+        id: label
+        shell: bash
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [[ $GITHUB_EVENT_NAME == pull_request ]]; then
+            short=${PR_HEAD:0:7}
+            echo "artifact=${GITHUB_REPOSITORY##*/}-PR$PR_NUMBER-$short" >> "$GITHUB_OUTPUT"
+            echo "BUILD_LABEL=PR $PR_NUMBER, $short" >> "$GITHUB_ENV"
+          else
+            echo "artifact=goldennote-$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Clang static analysis stays a local check (make lint, make tidy).
+      - name: Lint source and metadata
+        run: LINT_SKIP_TIDY=1 make lint
+
+      - name: Run host GoogleTest suite
+        run: make test-unit
+
+      - name: Run host integration tests
+        run: make test-integration
+
+      - name: Reproduce clean-room runtime shim
+        run: make libc
+
+      - name: Verify generated runtime is unchanged
+        run: cd runtime && sha256sum -c libc.prx.sha256
+
+      # In-app updates and ProsperoStore install from the ZIP. No compressed image is built or
+      # published here.
+      - name: Build the release folder and ZIP
+        run: make app
+
+      # The package writer checks every file of the app against an extracted copy.
+      - name: Build the PS5 package
+        if: github.event_name != 'pull_request'
+        run: |
+          JOBS=$(nproc) make ps5-fpkg-deps
+          bash tools/build-ps5-fpkg.sh
+
+      - name: Report compiler cache statistics
+        if: always()
+        run: ccache --show-stats
+
+      # The console only starts an app whose files are open to all (CE-107750-0 otherwise).
+      # ccache compresses what it stores, so the snapshot is a plain tar.
+      - name: Pack the compiler cache snapshot
+        if: github.event_name == 'workflow_dispatch' && inputs.snapshot
+        run: tar -cf "$RUNNER_TEMP/ccache-clang18.tar" -C "$CCACHE_DIR" .
+
+      - name: Upload the compiler cache snapshot
+        if: github.event_name == 'workflow_dispatch' && inputs.snapshot
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: ccache-snapshot
+          path: ${{ runner.temp }}/ccache-clang18.tar
+          if-no-files-found: error
+          retention-days: 1
+
+      # The ZIP is flat: ps5upload unpacks its *contents* into a folder it names
+      # itself, so a wrapping "<title>/" level would land the app one directory
+      # too deep. Every entry must still be 0777 (CE-107750-0 otherwise).
+      - name: Check the release ZIP is a flat 0777 archive
+        run: |
+          python3 - "dist/$TITLE_ID.zip" "$TITLE_ID" <<'PY'
+          import sys, zipfile
+          archive, title = sys.argv[1:3]
+          with zipfile.ZipFile(archive) as z:
+              assert z.testzip() is None, "damaged entry"
+              names = z.namelist()
+              # No wrapping directory: not the folder entry, not anything below it.
+              assert title + "/" not in names, f"the archive wraps every entry in {title}/"
+              assert not any(n.startswith(title + "/") for n in names), f"entry below {title}/"
+              roots = {n.split("/", 1)[0] for n in names}
+              root = next(iter(roots))
+              stripped = {n.rstrip("/") for n in names}
+              assert len(roots) > 1 or root not in stripped, \
+                  f"a single directory {root!r} holds every entry"
+              assert "eboot.bin" in names, "no eboot.bin at the archive root"
+              assert "self-updater.elf" in names, "no self-updater.elf"
+              wrong = [i.filename for i in z.infolist() if (i.external_attr >> 16) & 0o777 != 0o777]
+              assert not wrong, f"entries not stored as 0777: {wrong[:3]}"
+              print(f"{archive}: {len(names)} entries, flat and all 0777")
+          PY
+
+      # GPL-3.0 section 6: whoever gives the build away gives its source beside it.
+      - name: Pack the corresponding source
+        run: bash tools/make-source-archive.sh "dist/GoldenNote-$CONTENT_VERSION-source.tar.gz"
+
+      - name: Write the checksums of this job's files
+        run: |
+          cd dist
+          files=("$TITLE_ID.zip" "GoldenNote-$CONTENT_VERSION-source.tar.gz")
+          if [[ -f GoldenNote-PS5.pkg ]]; then files+=(GoldenNote-PS5.pkg); fi
+          sha256sum "${files[@]}" > SHA256SUMS
+
+      - name: Upload build
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: ${{ steps.label.outputs.artifact }}
+          path: |
+            dist/${{ env.TITLE_ID }}.zip
+            dist/GoldenNote-${{ env.CONTENT_VERSION }}-source.tar.gz
+            dist/GoldenNote-PS5.pkg
+            dist/SHA256SUMS
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+  # The other platforms are packaged for a tag and for a run started by hand, not for a pull
+  # request. Each job leaves its files as goldennote-<platform>-<commit>.
+  ps4:
+    name: PS4 package
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install native toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes clang-18 lld-18 llvm-18 make meson ninja-build perl xz-utils
+
+      - name: Restore dependencies
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: .deps/ps4
+          key: ps4-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/setup-ps4-deps.sh') }}
+
+      # PS4_PIGLET_DIR is never set here: Sony's modules are not in the package.
+      - name: Build the package
+        run: |
+          make ps4-deps
+          BUILD_JOBS=$(nproc) USE_CCACHE=0 make ps4
+
+      - name: Upload the package
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: goldennote-ps4-${{ github.sha }}
+          path: dist/GoldenNote-PS4.pkg
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+  # A native package needs the libraries of the distribution it is built on.
+  linux:
+    name: Linux package (${{ matrix.kind }})
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    container: ${{ matrix.image }}
+    timeout-minutes: 45
+    strategy:
+      matrix:
+        include:
+          - kind: deb
+            image: ubuntu:26.04
+            compiler: clang
+            install: >-
+              apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install --yes --no-install-recommends
+              binutils ca-certificates clang dpkg-dev git libavcodec-dev libavfilter-dev libavformat-dev
+              libavutil-dev libcurl4-openssl-dev libdav1d-dev libgl-dev libsdl3-dev libssl-dev
+              libswresample-dev libswscale-dev make ninja-build pkg-config python3
+          - kind: rpm
+            image: fedora:44
+            compiler: gcc
+            install: >-
+              dnf install --assumeyes rpm-build redhat-rpm-config make git gcc gcc-c++ python3 ninja-build
+              pkgconf-pkg-config SDL3-devel libdav1d-devel libcurl-devel openssl-devel libglvnd-devel
+              'pkgconfig(libavformat)' 'pkgconfig(libavcodec)' 'pkgconfig(libavfilter)'
+              'pkgconfig(libavutil)' 'pkgconfig(libswresample)' 'pkgconfig(libswscale)'
+    steps:
+      # Before the checkout, which needs git to leave a real repository behind.
+      - name: Install the distribution's toolchain
+        run: ${{ matrix.install }}
+
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build the package
+        env:
+          HOST_CC: ${{ matrix.compiler }}
+          HOST_CXX: ${{ matrix.compiler == 'gcc' && 'g++' || 'clang++' }}
+          USE_CCACHE: 0
+          KIND: ${{ matrix.kind }}
+        run: |
+          git config --global --add safe.directory "$PWD"
+          make "linux-$KIND" HOST_CC="$HOST_CC" HOST_CXX="$HOST_CXX" USE_CCACHE=0
+
+      - name: Upload the package
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: goldennote-${{ matrix.kind }}-${{ github.sha }}
+          path: dist/*.${{ matrix.kind }}
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+  flatpak:
+    name: Linux package (flatpak)
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Ubuntu 24.04 keeps programs without a profile from making user namespaces.
+      - name: Install Flatpak and the SDK
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes flatpak
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user --noninteractive flathub org.freedesktop.Sdk//26.08 org.freedesktop.Platform//26.08
+
+      - name: Build the bundle
+        run: make linux-flatpak
+
+      - name: Upload the bundle
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: goldennote-flatpak-${{ github.sha }}
+          path: dist/*.flatpak
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+  # The same way as at home (docs/PC.md): the scripts run in WSL and use Windows' own MSYS2 and
+  # Inno Setup, which the runner has.
+  windows:
+    name: Windows program and installer
+    if: github.event_name != 'pull_request'
+    runs-on: windows-2025
+    timeout-minutes: 75
+    defaults:
+      run:
+        shell: wsl-bash {0}
+    steps:
+      # The scripts compare and run these files in WSL, so no CRLF.
+      - name: Keep line endings as they are in the repository
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # An update of MSYS2's core ends its shell, so the packages come in a second one.
+      - name: Install the MSYS2 packages
+        shell: pwsh
+        run: |
+          $bash = 'C:\msys64\usr\bin\bash.exe'
+          & $bash -lc 'pacman --noconfirm -Syuu'
+          & $bash -lc 'pacman --noconfirm -Syuu'
+          & $bash -lc 'pacman --noconfirm --needed -S mingw-w64-x86_64-{gcc,ninja,pkgconf,SDL3,ffmpeg,dav1d,curl,openssl}'
+          exit $LASTEXITCODE
+
+      - name: Set up WSL
+        uses: Vampire/setup-wsl@4c48163d9f981914dd8caa0fc335fe19cca5bff4 # v7.2.0
+        with:
+          distribution: Ubuntu-24.04
+          additional-packages: git make python3 rsync zip
+
+      - name: Build the program and the installer
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory '*'
+          export WINDOWS_BUILD_DIR=/mnt/c/goldennote-build
+          make windows-installer
+          version=$(python3 tools/desktop-version.py)
+          cd dist/windows
+          zip -qr "GoldenNote-$version-Windows-x64.zip" GoldenNote
+          # A crash record can only be read with the symbols of the very same build.
+          zip -qr "GoldenNote-$version-Windows-symbols.zip" symbols
+
+      - name: Upload the program and the installer
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: goldennote-windows-${{ github.sha }}
+          path: |
+            dist/windows/*.exe
+            dist/windows/*.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+  release:
+    name: GitHub release
+    if: needs.build.outputs.release == 'true'
+    needs: [build, ps4, linux, flatpak, windows]
+    runs-on: ubuntu-24.04
+    # The attest step signs with this run's identity and stores the attestation.
+    permissions:
+      actions: read
+      contents: write
+      id-token: write
+      attestations: write
+
+    steps:
+      - name: Download this run's builds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh run download "$GITHUB_RUN_ID"
+          --repo "$GITHUB_REPOSITORY"
+          --pattern "goldennote-*$GITHUB_SHA"
+          --dir builds
+
+      # A release has exactly these files or is not made. The ZIP keeps the title ID as its
+      # name: installers and the in-app updater look for it.
+      - name: Prepare release assets
+        id: package
+        shell: bash
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          set -euo pipefail
+          IFS=. read -r major minor patch <<< "$VERSION"
+          short="$((10#$major)).$((10#$minor)).$((10#$patch))"
+          sha=$GITHUB_SHA
+          (cd "builds/goldennote-$sha" && sha256sum -c SHA256SUMS)
+          mkdir release
+          take() { # <artifact> <file, may be a pattern> [new name]
+            local found
+            mapfile -t found < <(compgen -G "builds/$1-$sha/$2")
+            if (( ${#found[@]} != 1 )); then
+              echo "Expected exactly one $2 in $1, found ${#found[@]}." >&2
+              exit 1
+            fi
+            cp "${found[0]}" "release/${3:-$(basename "${found[0]}")}"
+          }
+          take goldennote 'PPSA*.zip'
+          take goldennote GoldenNote-PS5.pkg "GoldenNote-$short-PS5.pkg"
+          take goldennote "GoldenNote-$VERSION-source.tar.gz"
+          take goldennote-ps4 GoldenNote-PS4.pkg "GoldenNote-$short-PS4.pkg"
+          take goldennote-windows "GoldenNote-$short-Setup-x64.exe"
+          take goldennote-windows "GoldenNote-$short-Windows-x64.zip"
+          take goldennote-windows "GoldenNote-$short-Windows-symbols.zip"
+          take goldennote-flatpak "GoldenNote-$short-*.flatpak"
+          take goldennote-deb "goldennote_${short}_*.deb"
+          take goldennote-rpm "goldennote-$short-*.rpm"
+          (cd release && sha256sum -- * > ../SHA256SUMS && mv ../SHA256SUMS .)
+          cat release/SHA256SUMS
+          echo "title=GoldenNote $short" >> "$GITHUB_OUTPUT"
+
+      # Signed provenance: these files were built by this workflow from this commit. Anyone can
+      # check a downloaded copy with `gh attestation verify <file> -R <owner>/<repo>`. Not in a
+      # private repository (the plan does not include it).
+      - name: Attest the release files
+        if: ${{ !github.event.repository.private }}
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: release/*
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+          TITLE: ${{ steps.package.outputs.title }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG=$VERSION
+          assets=(release/*)
+          # The files of a release come from the run of its tag, once. A release without a
+          # ZIP (notes written in advance, or a draft) gets them and keeps its title and
+          # notes; one that already has a ZIP is never touched, because the catalog records
+          # that ZIP's checksum.
+          if names=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' 2>/dev/null); then
+            has_zip=0
+            while IFS= read -r name; do
+              if [[ $name == *.zip ]]; then has_zip=1; fi
+            done <<< "$names"
+            if (( has_zip )); then
+              echo "::warning title=Release files not from this run::A release for $TAG already has a ZIP; it was not replaced. Its files were not published by this run and may have no attestation."
+            else
+              gh release upload "$TAG" "${assets[@]}" --repo "$GITHUB_REPOSITORY"
+            fi
+          else
+            # Creates the version tag at the commit that was just built and tested.
+            gh release create "$VERSION" "${assets[@]}" \
+              --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --generate-notes \
+              --title "$TITLE"
+          fi

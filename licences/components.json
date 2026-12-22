@@ -1,0 +1,314 @@
+{
+  "own": {
+    "objects": ["*/build/obj/src/*", "*/build/obj/app_*.o", "*/build/self-update/*.o", "*/build/ps4/obj/src/*", "*/build/ps4/obj/ps4/*", "*/build/ps4/obj/pc/*", "*/build/ps4/obj/host/*"],
+    "files": ["eboot.bin", "self-updater.elf", "sce_module/libc.prx", "sce_sys/*", "build-label.txt", "assets/phone/*", "assets/branding/icon.png", "assets/branding/logo.png", "assets/branding/stage.png", "assets/audio/sfx/*/index.txt", "assets/audio/sfx/glass/*.wav"]
+  },
+  "components": [
+    {
+      "id": "ytps5", "name": "ytps5 (youtube-tv)", "version": "commit baf47d4 (branch prune-ui-kit)", "in": ["ps5", "ps4", "windows"],
+      "licence": "GPL-3.0-or-later", "copyright": ["(C) 2026 BlackBearReloaded (its file headers)", "(C) 2026 haasele (its commits)"],
+      "use": "The YouTube app this game was forked from: YouTube engine, player, console layer, UI kit.",
+      "source": [{"url": "https://github.com/haasele/ytps5"}], "texts": ["LICENSE"]
+    },
+    {
+      "id": "blackbear", "name": "PS5 Native App Boilerplate, ps5-homebrew-ui, ProsperoRadio, ProsperoLichess, ProsperoPuzzles", "version": "as taken over by ytps5", "in": ["ps5", "ps4", "windows"],
+      "licence": "GPL-3.0-or-later", "copyright": ["(C) 2026 BlackBearReloaded"],
+      "use": "Start-up code, build tools, self-update and network layer (boilerplate, ProsperoRadio, ProsperoLichess); drawing, UI kit and sound mixer (ps5-homebrew-ui, ProsperoPuzzles).",
+      "source": [{"url": "https://github.com/blackbearreloaded (gone since late 2026); kept at https://github.com/BlackBearRevived"}], "texts": ["LICENSE"]
+    },
+    {
+      "id": "iquilez", "name": "Signed-distance functions by Inigo Quilez", "version": "adapted", "in": ["ps5", "ps4", "windows"],
+      "licence": "MIT", "copyright": ["(c) Inigo Quilez"],
+      "use": "Shapes in the fragment shader of src/gfx/gl_batch.cpp and ps4/gles2_renderer.cpp.",
+      "source": [{"url": "https://iquilezles.org/articles/distfunctions2d/"}], "texts": ["licences/iquilez.txt"]
+    },
+    {
+      "id": "evo-player", "name": "EVO-PLAYER-PS5", "version": "commit 00c00bab67e07c71647c7714e4849901facbe7da", "in": ["ps5"],
+      "licence": "GPL-3.0-or-later; its SDL_ps5tilemap.inc: Zlib", "copyright": ["(C) 2026 EVO Player contributors (sainsaji)", "(C) 2025-2026 ProsperoPlayer contributors", "(C) 1997-2018 Sam Lantinga (SDL_ps5tilemap.inc)"],
+      "use": "The AGC renderer in third_party/evo_agc (one include path changed), and src/platform/ps5/agc/ui_batch, a changed copy. Parts are ported from ps5-xash3d-halflife (GPL-3.0). The shaders' sources (.pipe) and generators are in EVO's repository.",
+      "source": [{"url": "https://github.com/sainsaji/EVO-PLAYER-PS5/archive/00c00bab67e07c71647c7714e4849901facbe7da.tar.gz", "sha256": "2bf48f2555b0eec24dba4a5ba6eae6ef47fbcf0608ec321df1a4e16c7d8de9fa"}],
+      "texts": ["LICENSE", "licences/evo-player.txt"], "objects": ["*/build/obj/third_party/evo_agc/*"], "folders": ["third_party/evo_agc"]
+    },
+    {
+      "id": "anime4k", "name": "Anime4K", "version": "3.2 (in EVO-PLAYER-PS5's shaders)", "in": ["ps5"],
+      "licence": "MIT", "copyright": ["(c) 2019 bloc97"],
+      "use": "Networks compiled into EVO's upscaling shaders, which the program holds.",
+      "source": [{"url": "https://github.com/bloc97/Anime4K (the files used: third_party/anime4k in EVO-PLAYER-PS5)"}], "texts": ["licences/anime4k.txt"]
+    },
+    {
+      "id": "fidelityfx-fsr", "name": "AMD FidelityFX Super Resolution", "version": "1.0 (in EVO-PLAYER-PS5's shaders)", "in": ["ps5"],
+      "licence": "MIT", "copyright": ["(c) 2021 Advanced Micro Devices, Inc."],
+      "use": "Ported into EVO's shaders upscale_easu and upscale_rcas.",
+      "source": [{"url": "https://github.com/GPUOpen-Effects/FidelityFX-FSR"}], "texts": ["licences/fidelityfx-fsr.txt"]
+    },
+    {
+      "id": "libplacebo", "name": "libplacebo", "version": "unknown (mathematics taken over by EVO-PLAYER-PS5)", "in": ["ps5"],
+      "licence": "LGPL-2.1-or-later", "copyright": ["The libplacebo authors (its files name none)"],
+      "use": "Dolby Vision colour conversion in EVO's shaders video_yuv_p010_dovi*.",
+      "source": [{"url": "https://code.videolan.org/videolan/libplacebo"}], "texts": ["licences/lgpl-2.1.txt"]
+    },
+    {
+      "id": "ps5-opengl", "name": "ps5-opengl", "version": "1.0.0 (commit dce74910af7f4274c48d05e0ae001b3038462588)", "in": ["ps5"],
+      "licence": "GPL-3.0-or-later", "copyright": ["(C) 2026 BlackBearReloaded"],
+      "use": "OpenGL on the console.",
+      "source": [{"url": "https://github.com/JVK3R/ps5-opengl/releases/download/v1.0.0/ps5-opengl-sdk-1.0.0.tar.gz", "sha256": "f93643c04c843d56143b00951df1f8042ea7706ae9f19e4e9abf158e1ead77c5"}],
+      "texts": ["LICENSE"], "archives": ["libps5_opengl_core33.a"],
+      "pins": {"tools/fetch-opengl-sdk.sh": "f93643c04c843d56143b00951df1f8042ea7706ae9f19e4e9abf158e1ead77c5"}
+    },
+    {
+      "id": "mesa", "name": "Mesa", "version": "26.2.0", "in": ["ps5"],
+      "licence": "MIT; single files BSD-3-Clause, BSD-2-Clause, BSL-1.0, Apache-2.0", "copyright": ["The authors listed in the licence text"],
+      "use": "The part of ps5-opengl that does OpenGL; changed by ps5-opengl's patch. With BLAKE3 1.8.2, Berkeley SoftFloat 3e and xxHash.",
+      "source": [{"url": "https://archive.mesa3d.org/mesa-26.2.0.tar.xz", "sha256": "efd4bb08cdb7c365a812cd4e6c9202ab55b2f22cdcd13c7d6c4f9647b799a4ef"}],
+      "texts": ["licences/mesa.txt", "licences/apache-2.0.txt"],
+      "archives": ["libgallium.a", "libglapi.a", "libglapi_bridge.a", "libglcpp.a", "libglsl.a", "libmesa.a", "libmesa_sse41.a", "libmesa_util.a", "libmesa_util_clflush.a", "libmesa_util_clflushopt.a"]
+    },
+    {
+      "id": "opengnm", "name": "OpenGNM PSBC and OpenGNM", "version": "commits a92a1228ea3a64e4be9f0e61c2a65a5aa7ffed92 and 4b295ca54c82c83acf308d1c646a2dfa9ae57350", "in": ["ps5"],
+      "licence": "MIT", "copyright": ["(c) 2026 OpenGNM contributors", "(c) 2015-2024 Mesa contributors"],
+      "use": "The shader compiler inside ps5-opengl: a part of Mesa 26.2.0 with changes by OpenGNM and ps5-opengl.",
+      "source": [{"url": "https://github.com/PS4-OpenGNM/opengnm-psbc"}, {"url": "https://github.com/PS4-OpenGNM/opengnm"}],
+      "texts": ["licences/opengnm.txt", "licences/mesa.txt"], "archives": ["libpsbc.ps5.a"]
+    },
+    {
+      "id": "spirv-headers", "name": "SPIRV-Headers", "version": "commit 0d25db97cb9b8f725e4c95e4553001710e7fc39d", "in": ["ps5"],
+      "licence": "MIT-like Khronos licence", "copyright": ["(c) 2015-2024 The Khronos Group Inc."],
+      "use": "Tables compiled into the shader compiler.",
+      "source": [{"url": "https://github.com/KhronosGroup/SPIRV-Headers"}], "texts": ["licences/spirv-headers.txt"]
+    },
+    {
+      "id": "llvm", "name": "LLVM libc++, libc++abi, libunwind, compiler-rt", "version": "18.1.8", "in": ["ps5"],
+      "licence": "Apache-2.0 WITH LLVM-exception; older parts also NCSA or MIT", "copyright": ["(c) 2009-2019 the contributors listed in CREDITS.TXT"],
+      "use": "C++ runtime, from the PS5 Payload SDK; compiler-rt from the clang-18 of the PC that builds (there 18.1.8, Ubuntu's 1:18.1.8-20ubuntu8).",
+      "source": [{"url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-18.1.8/llvm-project-18.1.8.src.tar.xz", "sha256": "0b58557a6d32ceee97c8d533a59b9212d87e0fc4d2833924eb6c611247db2f2a"}],
+      "texts": ["licences/llvm.txt"], "archives": ["libc++.a", "libc++abi.a", "libunwind.a", "libclang_rt.builtins-x86_64.a"]
+    },
+    {
+      "id": "ps5-payload-sdk", "name": "PS5 Payload SDK", "version": "0.42", "in": ["ps5"],
+      "licence": "GPL-3.0-or-later; single files BSD-3-Clause", "copyright": ["(C) 2024-2026 John Törnblom", "(c) 1992, 1993 The Regents of the University of California (assert.c)"],
+      "use": "Start-up code and two libc functions of the update helper self-updater.elf. The game itself takes only the names of the console's functions from it.",
+      "source": [{"url": "https://github.com/ps5-payload-dev/sdk/archive/refs/tags/v0.42.tar.gz", "sha256": "83bd06b5ca578b1d8bdeb1f4e9dcfe798a19a6f9fd31abc24801ea8859e113e0"}],
+      "texts": ["LICENSE", "licences/ps5-payload-sdk.txt"], "archives": ["libc.a"], "objects": ["*/ps5-payload-sdk/target/lib/crt1.o"],
+      "pins": {"tools/setup-native-dependencies.sh": "8cfbc7cd5811e719eb4f0c47eea668d3dc7b40bc8ab11c4a5031d40c23ec02da"}
+    },
+    {
+      "id": "ffmpeg", "name": "FFmpeg", "version": "7.0.1", "in": ["ps5"],
+      "licence": "GPL-3.0-or-later as built (--enable-gpl --enable-version3); most files LGPL-2.1-or-later, some MIT, BSD, ISC, IJG", "copyright": ["(c) 2000-2024 the FFmpeg developers"],
+      "use": "Opens and decodes the videos, resamples, changes the speed. Built by PacBrew v0.40.2 with one patch to ffplay.",
+      "source": [{"url": "https://ffmpeg.org/releases/ffmpeg-7.0.1.tar.xz", "sha256": "bce9eeb0f17ef8982390b1f37711a61b4290dc8c2a0c1a37b5857e85bfb0e4ff"}, {"url": "https://github.com/ps5-payload-dev/pacbrew-repo/archive/refs/tags/v0.40.2.tar.gz (PacBrew's recipes and patches, for all its libraries)", "sha256": "27e4dfdc32bc97199c3a0990a023c1cf2495197b962711b3c2c25160e8b7a857"}],
+      "texts": ["LICENSE", "licences/ffmpeg.txt", "licences/lgpl-2.1.txt"],
+      "archives": ["libavcodec.a", "libavfilter.a", "libavformat.a", "libavutil.a", "libswresample.a", "libswscale.a"],
+      "pins": {"tools/setup-pacbrew-dependencies.sh": "a85f65de418a8e6a898c6c3e3c870d50fff7618a200e4dd59ea9692af6ecec4d"}
+    },
+    {
+      "id": "x264", "name": "x264", "version": "0.165.3222 (commit b35605ace3ddf7c1a5d67a2eb553f034aef41d55)", "in": ["ps5"],
+      "licence": "GPL-2.0-or-later; x86inc.asm: ISC", "copyright": ["(C) 2003-2025 x264 project"],
+      "use": "None: an encoder that PacBrew's FFmpeg brings along.",
+      "source": [{"url": "https://code.videolan.org/videolan/x264/-/archive/b35605ace3ddf7c1a5d67a2eb553f034aef41d55/x264-b35605ace3ddf7c1a5d67a2eb553f034aef41d55.tar.gz", "sha256": "cd71a7515b0e9a012e1ac9b1f8415bebcaf6fc97d4db32286642ac4c0fbe24f9"}],
+      "texts": ["LICENSE", "licences/x264.txt"], "archives": ["libx264.a"]
+    },
+    {
+      "id": "dav1d", "name": "dav1d", "version": "1.5.1", "in": ["ps5", "ps4"],
+      "licence": "BSD-2-Clause", "copyright": ["(c) 2018-2019, VideoLAN and dav1d authors"],
+      "use": "Decodes AV1.",
+      "source": [{"url": "https://github.com/videolan/dav1d/archive/refs/tags/1.5.1.tar.gz", "sha256": "fa635e2bdb25147b1384007c83e15de44c589582bb3b9a53fc1579cb9d74b695"}],
+      "texts": ["licences/dav1d.txt"], "archives": ["libdav1d.a"],
+      "pins": {"tools/setup-dav1d.sh": "fa635e2bdb25147b1384007c83e15de44c589582bb3b9a53fc1579cb9d74b695", "tools/setup-ps4-deps.sh": "fa635e2bdb25147b1384007c83e15de44c589582bb3b9a53fc1579cb9d74b695"}
+    },
+    {
+      "id": "curl", "name": "libcurl", "version": "8.18.0", "in": ["ps5"],
+      "licence": "curl (MIT-like)", "copyright": ["(c) 1996-2025 Daniel Stenberg and many contributors"],
+      "use": "HTTPS.",
+      "source": [{"url": "https://curl.se/download/curl-8.18.0.tar.xz", "sha256": "40df79166e74aa20149365e11ee4c798a46ad57c34e4f68fd13100e2c9a91946"}],
+      "texts": ["licences/curl.txt"], "archives": ["libcurl.a"]
+    },
+    {
+      "id": "openssl", "name": "OpenSSL", "version": "3.5.2", "in": ["ps5"],
+      "licence": "Apache-2.0", "copyright": ["(c) 1998-2025 The OpenSSL Project Authors", "(c) 1995-1998 Eric A. Young, Tim J. Hudson"],
+      "use": "Encryption for HTTPS and for the phones' page.",
+      "source": [{"url": "https://github.com/openssl/openssl/releases/download/openssl-3.5.2/openssl-3.5.2.tar.gz", "sha256": "c53a47e5e441c930c3928cf7bf6fb00e5d129b630e0aa873b08258656e7345ec"}],
+      "texts": ["licences/apache-2.0.txt"], "archives": ["libcrypto.a", "libssl.a"]
+    },
+    {
+      "id": "libpsl", "name": "libpsl, with the Public Suffix List", "version": "0.21.5", "in": ["ps5"],
+      "licence": "MIT; one file BSD-3-Clause; the list MPL-2.0", "copyright": ["(C) 2014-2024 Tim Rühsen", "2015 The Chromium Authors", "Mozilla Foundation and contributors (the list)"],
+      "use": "Comes with libcurl: which domains cookies may belong to.",
+      "source": [{"url": "https://github.com/rockdaboot/libpsl/releases/download/0.21.5/libpsl-0.21.5.tar.gz", "sha256": "1dcc9ceae8b128f3c0b3f654decd0e1e891afc6ff81098f227ef260449dae208"}],
+      "texts": ["licences/libpsl.txt", "licences/mpl-2.0.txt"], "archives": ["libpsl.a"]
+    },
+    {
+      "id": "zstd", "name": "Zstandard", "version": "1.5.6", "in": ["ps5"],
+      "licence": "BSD-3-Clause (chosen; GPL-2.0-only is the alternative)", "copyright": ["(c) Meta Platforms, Inc. and affiliates"],
+      "use": "Comes with libcurl: unpacks answers.",
+      "source": [{"url": "https://github.com/facebook/zstd/releases/download/v1.5.6/zstd-1.5.6.tar.gz", "sha256": "8c29e06cf42aacc1eafc4077ae2ec6c6fcb96a626157e0593d5e82a34fd403c1"}],
+      "texts": ["licences/zstd.txt"], "archives": ["libzstd.a"]
+    },
+    {
+      "id": "zlib", "name": "zlib", "version": "1.3.2", "in": ["ps5"],
+      "licence": "Zlib", "copyright": ["(C) 1995-2026 Jean-loup Gailly and Mark Adler"],
+      "use": "Unpacking, for libcurl and FFmpeg.",
+      "source": [{"url": "https://github.com/madler/zlib/releases/download/v1.3.2/zlib-1.3.2.tar.gz", "sha256": "bb329a0a2cd0274d05519d61c667c062e06990d72e125ee2dfa8de64f0119d16"}],
+      "texts": ["licences/zlib.txt"], "archives": ["libz.a"]
+    },
+    {
+      "id": "bzip2", "name": "bzip2", "version": "1.0.8", "in": ["ps5"],
+      "licence": "bzip2-1.0.6 (BSD-like)", "copyright": ["(C) 1996-2019 Julian R Seward"],
+      "use": "Comes with FFmpeg.",
+      "source": [{"url": "https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz", "sha256": "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269"}],
+      "texts": ["licences/bzip2.txt"], "archives": ["libbz2.a"]
+    },
+    {
+      "id": "xz", "name": "liblzma (XZ Utils)", "version": "5.4.6", "in": ["ps5"],
+      "licence": "Public domain", "copyright": ["None claimed; Lasse Collin, Igor Pavlov and others"],
+      "use": "Comes with FFmpeg.",
+      "source": [{"url": "https://github.com/tukaani-project/xz/releases/download/v5.4.6/xz-5.4.6.tar.xz", "sha256": "b92d4e3a438affcf13362a1305cd9d94ed47ddda22e456a42791e630a5644f5c"}],
+      "texts": ["licences/xz.txt"], "archives": ["liblzma.a"]
+    },
+    {
+      "id": "libiconv", "name": "GNU libiconv", "version": "1.17", "in": ["ps5"],
+      "licence": "LGPL-2.1-or-later", "copyright": ["(C) 1999-2008, 2011, 2016, 2018, 2020, 2022 Free Software Foundation, Inc."],
+      "use": "Comes with FFmpeg: text encodings.",
+      "source": [{"url": "https://ftp.gnu.org/pub/gnu/libiconv/libiconv-1.17.tar.gz", "sha256": "8f74213b56238c85a50a5329f77e06198771e70dd9a739779f4c02f65d971313"}],
+      "texts": ["licences/lgpl-2.1.txt"], "archives": ["libiconv.a"]
+    },
+    {
+      "id": "openlibm", "name": "OpenLibm", "version": "0.8.6", "in": ["ps5"],
+      "licence": "MIT, BSD-2-Clause, BSD-3-Clause, ISC, SunPro, public domain", "copyright": ["(c) 2011-2014 The Julia Project", "1992-2011 The FreeBSD Project", "(C) 1993, 2004 Sun Microsystems, Inc."],
+      "use": "Mathematical functions.",
+      "source": [{"url": "https://github.com/JuliaMath/openlibm/archive/refs/tags/v0.8.6.tar.gz", "sha256": "347998968cfeb2f9b91de6a8e85d2ba92dec0915d53500a4bc483e056f85b94c"}],
+      "texts": ["licences/openlibm.txt"], "archives": ["libm.a"],
+      "refused": {"libm.a": {"e_fmod.S.o": "BSD-4-Clause; src/runtime/fmod.c takes its place", "e_fmodl.S.o": "BSD-4-Clause"}}
+    },
+    {
+      "id": "yyjson", "name": "yyjson", "version": "commit 1c7293bbba9822e8438bb0fb203821c82b7d2dff (after 0.13.0)", "in": ["ps5", "ps4", "windows"],
+      "licence": "MIT", "copyright": ["(c) 2020 YaoYuan"], "use": "Reads JSON.",
+      "source": [{"url": "https://github.com/ibireme/yyjson"}], "texts": ["licences/yyjson.txt"],
+      "objects": ["*/src/third_party/yyjson/*"], "folders": ["src/third_party/yyjson"]
+    },
+    {
+      "id": "qrcodegen", "name": "QR Code generator library", "version": "commit 8329a7108fc22be3e1eec0a9f9318978579e3621", "in": ["ps5", "ps4", "windows"],
+      "licence": "MIT", "copyright": ["(c) Project Nayuki"], "use": "QR codes for the sign-in and the phones.",
+      "source": [{"url": "https://github.com/nayuki/QR-Code-generator"}], "texts": ["licences/qrcodegen.txt"],
+      "objects": ["*/src/third_party/qrcodegen/*"], "folders": ["src/third_party/qrcodegen"]
+    },
+    {
+      "id": "stb", "name": "stb_vorbis, stb_image, stb_image_write", "version": "commit 2c980bb59875b0d32144a71867fbdebb2f77cd20", "in": ["ps5", "ps4", "windows"],
+      "licence": "MIT (chosen; public domain is the alternative)", "copyright": ["(c) 2017 Sean Barrett"], "use": "Music, thumbnails, pictures. On the PC also: stb_truetype, bakes the fonts.",
+      "source": [{"url": "https://github.com/nothings/stb"}], "texts": ["licences/stb.txt"],
+      "objects": ["*/src/third_party/stb/*"], "optional_objects_in": ["ps4"], "folders": ["src/third_party/stb", "third_party/stb"]
+    },
+    {
+      "id": "miniz", "name": "miniz", "version": "3.0.2", "in": ["ps5"],
+      "licence": "MIT", "copyright": ["2013-2014 RAD Game Tools and Valve Software", "2010-2014 Rich Geldreich and Tenacious Software LLC"], "use": "Unpacks updates, in self-updater.elf.",
+      "source": [{"url": "https://github.com/richgel999/miniz"}], "texts": ["licences/miniz.txt"],
+      "objects": ["*/build/self-update/miniz*.o"], "folders": ["third_party/miniz"]
+    },
+    {
+      "id": "google-sans-flex", "name": "Google Sans Flex", "version": "4.005", "in": ["ps5", "ps4", "windows"],
+      "licence": "OFL-1.1", "copyright": ["2015 The Google Sans Flex Authors"], "use": "Typeface: Regular, Medium, Bold, baked into pictures of their letters by tools/bake-fonts.sh.",
+      "source": [{"url": "https://github.com/googlefonts/googlesans-flex"}], "texts": ["assets/fonts/GoogleSansFlex-LICENSE.txt"],
+      "assets": ["assets/fonts/google-sans-*.huifont", "assets/fonts/GoogleSansFlex-LICENSE.txt"], "folders": ["third_party/fonts"]
+    },
+    {
+      "id": "noto-sans", "name": "Noto Sans", "version": "2.015", "in": ["ps5", "ps4", "windows"],
+      "licence": "OFL-1.1", "copyright": ["2022 The Noto Project Authors"], "use": "Greek and Cyrillic letters, baked the same way.",
+      "source": [{"url": "https://github.com/notofonts/latin-greek-cyrillic/releases/download/NotoSans-v2.015/NotoSans-v2.015.zip", "sha256": "0c34df072a3fa7efbb7cbf34950e1f971a4447cffe365d3a359e2d4089b958f5"}], "texts": ["assets/fonts/NotoSans-LICENSE.txt"],
+      "assets": ["assets/fonts/noto-sans-*.huifont", "assets/fonts/NotoSans-LICENSE.txt"], "folders": ["third_party/fonts"]
+    },
+    {
+      "id": "dejavu", "name": "DejaVu Sans Mono", "version": "2.37", "in": ["ps5", "ps4", "windows"],
+      "licence": "Bitstream Vera licence; changes public domain", "copyright": ["(c) 2003 Bitstream, Inc."], "use": "Typeface for numbers and codes, baked the same way.",
+      "source": [{"url": "https://github.com/dejavu-fonts/dejavu-fonts/releases/tag/version_2_37"}], "texts": ["assets/fonts/DejaVu-LICENSE.txt"],
+      "assets": ["assets/fonts/dejavu-sans-mono.huifont", "assets/fonts/DejaVu-LICENSE.txt"], "folders": ["third_party/fonts"]
+    },
+    {
+      "id": "openorbis-ps4", "name": "OpenOrbis PS4 Toolchain (crt1 and dummy modules)", "version": "0.5.2 (PacBrew ps4-openorbis-headers 0.5.2-4)", "in": ["ps4"],
+      "licence": "GPL-3.0-or-later", "copyright": ["(C) OpenOrbis contributors"],
+      "use": "PS4 start-up object (crt1.o) and open-source dummy PRX/SPRX shims (right.sprx, libc.prx, libSceFios2.prx) required by the PS4 loader; never Sony's modules.",
+      "source": [{"url": "https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain", "sha256": "056c7fe8b1874f144d3d67464e96a779ff82a230b3179ba4ec43cd5b392c38d7"}],
+      "texts": ["LICENSE"], "objects": ["*/openorbis/lib/crt1.o"], "package_files": ["sce_module/libSceFios2.prx", "sce_sys/about/right.sprx"],
+      "pins": {"tools/setup-ps4-deps.sh": "056c7fe8b1874f144d3d67464e96a779ff82a230b3179ba4ec43cd5b392c38d7"}
+    },
+    {
+      "id": "musl-ps4", "name": "musl libc (OpenOrbis PS4)", "version": "1.5-2 (PacBrew ps4-openorbis-musl)", "in": ["ps4"],
+      "licence": "MIT", "copyright": ["(c) 2005-2020 Rich Felker, et al."],
+      "use": "Standard C library linked statically into the PS4 program.",
+      "source": [{"url": "https://github.com/OpenOrbis/musl", "sha256": "9efb4e1c02b2004a79438b106e36bf0d311669cfcfdaa669d46caea462087f3f"}],
+      "texts": ["licences/musl.txt"], "archives": ["libc.a"],
+      "pins": {"tools/setup-ps4-deps.sh": "9efb4e1c02b2004a79438b106e36bf0d311669cfcfdaa669d46caea462087f3f"}
+    },
+    {
+      "id": "llvm-ps4", "name": "LLVM libc++ and compiler-rt (OpenOrbis PS4)", "version": "12.0.1-1 (PacBrew ps4-openorbis-libcxx)", "in": ["ps4"],
+      "licence": "Apache-2.0 WITH LLVM-exception", "copyright": ["(c) 2009-2021 LLVM Project contributors"],
+      "use": "C++ runtime and compiler builtins linked statically into the PS4 program.",
+      "source": [{"url": "https://github.com/llvm/llvm-project/releases/tag/llvmorg-12.0.1", "sha256": "26a230e2d53d1ed11732242e7c131d87719d187f5a6f3632c3c4786bf14d3416"}],
+      "texts": ["licences/llvm.txt"], "archives": ["libc++.a", "libclang_rt.builtins-x86_64.a"],
+      "pins": {"tools/setup-ps4-deps.sh": "26a230e2d53d1ed11732242e7c131d87719d187f5a6f3632c3c4786bf14d3416"}
+    },
+    {
+      "id": "ffmpeg-ps4", "name": "FFmpeg (PS4 minimal decoder build)", "version": "7.1.1", "in": ["ps4"],
+      "licence": "LGPL-2.1-or-later (built without --enable-gpl or x264)", "copyright": ["(c) 2000-2025 the FFmpeg developers"],
+      "use": "Minimal static decoder/demuxer/filter build for PS4 YouTube playback.",
+      "source": [{"url": "https://ffmpeg.org/releases/ffmpeg-7.1.1.tar.xz", "sha256": "733984395e0dbbe5c046abda2dc49a5544e7e0e1e2366bba849222ae9e3a03b1"}],
+      "texts": ["licences/ffmpeg.txt", "licences/lgpl-2.1.txt"],
+      "archives": ["libavcodec.a", "libavfilter.a", "libavformat.a", "libavutil.a", "libswresample.a", "libswscale.a"],
+      "pins": {"tools/setup-ps4-deps.sh": "733984395e0dbbe5c046abda2dc49a5544e7e0e1e2366bba849222ae9e3a03b1"}
+    },
+    {
+      "id": "openssl-ps4", "name": "OpenSSL (PS4)", "version": "3.3.2", "in": ["ps4"],
+      "licence": "Apache-2.0", "copyright": ["(c) 1998-2024 The OpenSSL Project Authors", "(c) 1995-1998 Eric A. Young, Tim J. Hudson"],
+      "use": "TLS for the PS4 phone server and FFmpeg HTTPS playback.",
+      "source": [{"url": "https://github.com/openssl/openssl/releases/download/openssl-3.3.2/openssl-3.3.2.tar.gz", "sha256": "2e8a40b01979afe8be0bbfb3de5dc1c6709fedb46d6c89c10da114ab5fc3d281"}],
+      "texts": ["licences/apache-2.0.txt"], "archives": ["libcrypto.a", "libssl.a"],
+      "pins": {"tools/setup-ps4-deps.sh": "2e8a40b01979afe8be0bbfb3de5dc1c6709fedb46d6c89c10da114ab5fc3d281"}
+    },
+    {
+      "id": "curl-ps4", "name": "libcurl (PS4)", "version": "7.80.0 (PacBrew ps4-openorbis-libcurl 7.80.0-3)", "in": ["ps4"],
+      "licence": "curl (MIT-like)", "copyright": ["(c) 1996-2021 Daniel Stenberg and many contributors"],
+      "use": "HTTPS requests on PS4.",
+      "source": [{"url": "https://curl.se/download/curl-7.80.0.tar.xz", "sha256": "249c987a8e41e1b7d320cd3129aa1752416dc19e830714d5a38be6c977f5db98"}],
+      "texts": ["licences/curl.txt"], "archives": ["libcurl.a"],
+      "pins": {"tools/setup-ps4-deps.sh": "249c987a8e41e1b7d320cd3129aa1752416dc19e830714d5a38be6c977f5db98"}
+    },
+    {
+      "id": "mbedtls-ps4", "name": "Mbed TLS (PS4)", "version": "2.16.6 (PacBrew ps4-openorbis-mbedtls 2.16.6-3)", "in": ["ps4"],
+      "licence": "Apache-2.0", "copyright": ["(c) The Mbed TLS Contributors"],
+      "use": "TLS backend for PacBrew PS4 libcurl.",
+      "source": [{"url": "https://github.com/Mbed-TLS/mbedtls/releases/tag/mbedtls-2.16.6", "sha256": "7fe7ad512c2ccf7b53865433753b9ddcaf6385eed36b8160d93134fa64f0dc58"}],
+      "texts": ["licences/apache-2.0.txt"], "archives": ["libmbedcrypto.a", "libmbedtls.a", "libmbedx509.a"],
+      "pins": {"tools/setup-ps4-deps.sh": "7fe7ad512c2ccf7b53865433753b9ddcaf6385eed36b8160d93134fa64f0dc58"}
+    },
+    {
+      "id": "zlib-ps4", "name": "zlib (PS4)", "version": "1.3.1 (PacBrew ps4-openorbis-zlib 1.3.1-2)", "in": ["ps4"],
+      "licence": "Zlib", "copyright": ["(C) 1995-2024 Jean-loup Gailly and Mark Adler"],
+      "use": "Compression for libcurl and FFmpeg on PS4.",
+      "source": [{"url": "https://github.com/madler/zlib/releases/tag/v1.3.1", "sha256": "2b082d25f34d923e2fd35e0b5f29b19e142e263da4380665bb0e80f0a6378700"}],
+      "texts": ["licences/zlib.txt"], "archives": ["libz.a"],
+      "pins": {"tools/setup-ps4-deps.sh": "2b082d25f34d923e2fd35e0b5f29b19e142e263da4380665bb0e80f0a6378700"}
+    },
+    {
+      "id": "mozilla-ca-bundle", "name": "Mozilla CA Certificate Bundle (curl.se extract)", "version": "2026-12-03", "in": ["ps4"],
+      "licence": "MPL-2.0", "copyright": ["Mozilla Foundation and contributors"],
+      "use": "Root CA certificates for strict TLS verification on PS4 when the console CA store is unreadable from the sandbox.",
+      "source": [{"url": "https://curl.se/ca/cacert.pem", "sha256": "e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12"}],
+      "texts": ["licences/mpl-2.0.txt"], "package_files": ["assets/certs/cacert.pem"]
+    },
+    {
+      "id": "shipofharkinian-ps4", "name": "libultraship, PS4 branch (port of Ship of Harkinian)", "version": "commit 48acf5708fb8287e4b2ee0de6da78075951b44e2", "in": ["ps4"],
+      "licence": "MIT", "copyright": ["(c) 2022 kenix3", "(c) 2026 Ship of Harkinian PS4 port contributors"],
+      "use": "How Piglet is started: the order of the steps, the configurations and the modules' folder (src/ship/port/ps4/Ps4Platform.cpp), adapted in ps4/display_piglet.cpp and ps4/graphics_plan.cpp.",
+      "source": [{"url": "https://github.com/alechurri/libultraship/tree/ps4"}], "texts": ["licences/shipofharkinian-ps4.txt"]
+    },
+    {
+      "id": "bc7enc", "name": "bc7enc", "version": "commit f66c2e489b07138f2673a2fb3d27c1aa1d565c48", "in": [],
+      "licence": "MIT (chosen; public domain is the alternative)", "copyright": ["(c) 2020 Richard Geldreich, Jr."], "use": "Packs the two background pictures on the PC; not in any package.",
+      "source": [{"url": "https://github.com/richgel999/bc7enc"}], "folders": ["third_party/bc7enc"], "texts": []
+    }
+  ],
+  "repository_texts": {
+    "licences/yyjson.txt": "src/third_party/yyjson/LICENSE",
+    "licences/qrcodegen.txt": "src/third_party/qrcodegen/LICENSE",
+    "licences/stb.txt": "src/third_party/stb/LICENSE",
+    "licences/miniz.txt": "third_party/miniz/LICENSE"
+  }
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- GoldenNote - The page a singer's phone shows.
+Copyright (C) 2026 GoldenNote contributors
+SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#310832">
+<title>GoldenNote · Phone mic</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:,">
+<svg class="ribbons" viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke-width="20">
+        <path stroke="#18d1c9" d="M-20 110C120 290 -126 495 38 640S331 670 426 442"/>
+        <path stroke="#ff406c" d="M-20 142C94 290 -144 503 24 655S347 690 426 486"/>
+        <path stroke="#ff8512" d="M-20 176C64 300 -162 511 10 670S363 710 426 530"/>
+        <path stroke="#ffd00a" d="M-20 212C38 300 -180 519 -4 685S379 730 426 574"/>
+    </g>
+</svg>
+<main>
+    <img class="logo" src="/logo.png" width="435" height="145" alt="GoldenNote">
+    <header><span id="singer">Phone mic</span><small id="phone"></small></header>
+    <section aria-label="Pitch and volume">
+        <strong id="note">–</strong>
+        <div id="meter"><div id="level"></div></div>
+    </section>
+    <div class="controls">
+        <p id="status" role="status">Connecting to the PS5…</p>
+        <button id="start" hidden>Start singing</button>
+    </div>
+    <footer>Your voice stays on this phone. Only notes, levels and timing go to the game.</footer>
+</main>
+<div id="light" aria-hidden="true"></div>
+<script src="/timing.js"></script>
+<script src="/phone.js"></script>
+</html>

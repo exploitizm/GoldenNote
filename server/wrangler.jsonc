@@ -1,0 +1,26 @@
+// GoldenNote - Cloudflare settings of the room server.
+// Copyright (C) 2026 GoldenNote contributors
+// SPDX-License-Identifier: GPL-3.0-or-later
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Worker name stays "ps5karoke-rooms" while existing clients use its URL (D-041).
+  "name": "ps5karoke-rooms",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  // Cloudflare would otherwise keep every request with its headers for days.
+  "observability": { "enabled": false },
+  "send_metrics": false,
+  "vars": { "MIN_GAME": "0.0.0" },
+  "durable_objects": {
+    "bindings": [{ "name": "ROOMS", "class_name": "RoomObject" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RoomObject"] }],
+  // Per address (IPv6: per /64) and per Cloudflare location. A wrong code counts four times.
+  "ratelimits": [
+    { "name": "CREATE_LIMIT", "namespace_id": "4101", "simple": { "limit": 5, "period": 60 } },
+    { "name": "JOIN_LIMIT", "namespace_id": "4102", "simple": { "limit": 20, "period": 60 } }
+  ],
+  "dev": { "ip": "127.0.0.1", "port": 8787 }
+}

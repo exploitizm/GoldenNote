@@ -1,0 +1,13 @@
+#TITLE:Café Crème
+#ARTIST:Fixture Señor
+#COMMENT:Original PS5Karoke test chart; made-up lyrics and metadata.
+#BPM:250
+#GAP:0
+: 0 2 0 Ca
+: 2 2 2 fé
+: 4 4 4  crè
+: 8 2 2 me
+- 12
+: 14 4 0 Über
+: 18 4 1  mañana
+E

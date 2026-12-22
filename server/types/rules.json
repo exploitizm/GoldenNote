@@ -1,0 +1,4 @@
+{
+  "extends": "../tsconfig.base.json",
+  "files": ["../src/room.ts", "../src/messages.ts", "../src/code.ts", "../src/limits.ts"]
+}

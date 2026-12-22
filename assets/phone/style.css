@@ -1,0 +1,153 @@
+/* GoldenNote - Disco phone microphone.
+Copyright (C) 2026 GoldenNote contributors
+SPDX-License-Identifier: GPL-3.0-or-later */
+:root {
+    color-scheme: dark;
+    --plum: #310832;
+    --cream: #ffebc9;
+    --gold: #ffd00a;
+    --coral: #ff406c;
+    --singer: var(--gold);
+}
+[data-singer="1"] { --singer: #3d8bff; }
+[data-singer="2"] { --singer: #ff3d5a; }
+[data-singer="3"] { --singer: #3ddc84; }
+[data-singer="4"] { --singer: #b07bff; }
+body {
+    margin: 0;
+    background: radial-gradient(ellipse at 50% 25%, #48154b, var(--plum) 65%, #210523) fixed;
+    color: var(--cream);
+    font: 18px/1.35 system-ui, sans-serif;
+    -webkit-user-select: none;
+    user-select: none;
+}
+.ribbons {
+    position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1;
+    mask-image: linear-gradient(black 40%, transparent 85%);
+}
+main {
+    box-sizing: border-box; min-height: 100vh; min-height: 100dvh; max-width: 30rem; margin: auto;
+    padding: max(1rem, env(safe-area-inset-top)) 9% max(1rem, env(safe-area-inset-bottom));
+    padding-inline: min(9vw, 2.5rem);
+    display: flex; flex-direction: column; justify-content: space-evenly; gap: .8rem;
+    text-align: center;
+}
+.logo { align-self: center; width: min(100%, 36vh, 21rem); height: auto; }
+header { font-size: 1.45rem; font-weight: 800; }
+#singer {
+    display: inline-block; padding: .3rem 1.4rem; border-radius: 2rem;
+    background: var(--singer); color: #210523;
+}
+#phone { display: block; margin-top: .4rem; font-size: 1rem; font-weight: 500; color: #f4d5dc; }
+#phone:empty { display: none; }
+section { position: relative; }
+section::before, section::after {
+    content: ""; position: absolute; width: 1.6rem; height: 2rem; top: 10%; left: 2%;
+    background: var(--gold); clip-path: polygon(50% 0, 59% 40%, 100% 50%, 59% 60%, 50% 100%, 41% 60%, 0 50%, 41% 40%);
+}
+section::after { top: 65%; left: auto; right: 2%; width: 1rem; height: 1.3rem; background: var(--cream); }
+#note { display: block; font-size: min(32vw, 18vh, 9rem); line-height: 1.12; font-weight: 900; color: var(--singer); }
+#meter { height: .85rem; border-radius: 1rem; background: #602052; overflow: hidden; margin-top: .8rem; }
+#level { height: 100%; background: var(--singer); transform: scaleX(0); transform-origin: left; }
+#status { margin: 0 auto; max-width: 20rem; text-wrap: balance; }
+#status[data-kind="problem"] { color: #ffb547; }
+button {
+    width: 100%; margin: 1.4rem 0 .55rem; padding: 1rem; border: 0; border-radius: 3rem;
+    background: var(--gold); color: var(--plum); box-shadow: 0 .5rem var(--coral);
+    font: inherit; font-size: 1.35rem; font-weight: 850; cursor: pointer;
+}
+button:active { transform: translateY(.3rem); box-shadow: 0 .2rem var(--coral); }
+button:focus-visible { outline: 3px solid var(--cream); outline-offset: .55rem; }
+footer { font-size: .88rem; color: #e1bbd6; text-wrap: balance; }
+/* The number stays visible when remapping phones, including with reduced motion. */
+#light {
+    position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: var(--singer); color: #210523; font-size: min(70vw, 70vh); font-weight: 800;
+    opacity: 0; pointer-events: none;
+}
+#light.on { animation: light 1.6s ease-out; }
+@keyframes light { 0%, 35% { opacity: .95; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+    #light.on { animation: light .8s steps(1, end); }
+}
+@media (max-height: 600px) {
+    main { gap: .45rem; padding-block: .75rem; }
+    button { margin-top: .7rem; padding: .75rem; }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+    main { display: grid; max-width: 54rem; grid-template-columns: 40% 1fr; align-items: center; gap: 1rem; }
+    .logo { justify-self: center; width: min(100%, 52vh); }
+    footer { grid-column: span 2; }
+}
+[hidden] { display:none !important; }
+.party { max-width: 32rem; margin: auto; padding: max(.65rem, env(safe-area-inset-top)) 5% calc(6rem + env(safe-area-inset-bottom)); overflow-wrap: anywhere; }
+.party > img { display:block; width: min(65%, 14rem); margin:auto; }
+.party:has(> img[hidden]) { padding-block:0; }
+body:has(.party) main { padding-bottom:calc(6rem + env(safe-area-inset-bottom)); }
+.party h1 { font-size: 1.75rem; margin:.8rem 0; }
+.party h2 { font-size:1.35rem; margin:.35rem 0; }
+.party .connection, .party small { color:#61ebdf; display:block; font-size:.98rem; font-weight:650; }
+.party .connection { text-align:center; padding:.4rem; background:#310832; border-radius:1rem; }
+.party label { display:block; font-weight:650; margin:.8rem 0; }
+.party input, .party select { font:inherit; background:#48154b; border:2px solid #96528c; color:var(--cream); padding:.7rem; margin-top:.3rem; border-radius:1rem; width:100%; box-sizing:border-box; }
+.party input[type=checkbox] { width:1.4rem; height:1.4rem; float:right; accent-color:var(--gold); }
+.party button { font-size:1.08rem; margin:.45rem 0; padding:.75rem; box-shadow:0 .23rem var(--coral); }
+.party .soft, .party nav button { color:var(--cream); background:#65225e; box-shadow:none; }
+.party .pair { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.party .pair label { min-width:0; margin:0; }
+.party nav:not(:empty) { position:fixed; z-index:1; bottom:0; left:0; right:0; max-width:36rem; margin:auto; display:flex; background:#310832; padding:.45rem .15rem calc(.45rem + env(safe-area-inset-bottom)); }
+.party nav button { background:none; margin:0; padding:.9rem 0; font-size:clamp(.69rem, 3vw, .9rem); border-radius:1.3rem; }
+.party nav .selected { background:var(--gold); color:var(--plum); }
+.party .card { background:#48154bf5; padding:1rem; margin:.9rem 0; border-radius:1.35rem; }
+.party .score { border-left:6px solid var(--singer); }
+.party summary { font-weight:750; padding:.6rem 0; cursor:pointer; }
+.party progress { width:100%; accent-color:var(--gold); }
+.party .turn { position:sticky; top:.4rem; z-index:2; text-align:center; font-weight:850; font-size:1.25rem; padding:.8rem; margin:.5rem 0; border-radius:1.2rem; background:var(--gold); color:var(--plum); }
+.party .turn[data-role=sing] { background:var(--coral); color:#fff; outline:3px solid var(--cream); }
+.party .game { border-top:6px solid #18d1c9; }
+.party .game[data-game=duel] { border-color:#3d8bff; }
+.party .game[data-game=battle] { border-color:#ff8512; }
+.party .game[data-game=king] { border-color:#ffd00a; }
+.party .game[data-game=last] { border-color:#ff3d5a; }
+.party .game .role { font-size:1.15rem; font-weight:750; color:var(--gold); margin:.4rem 0; }
+.party .game p { margin:.45rem 0; }
+.party .pull { height:1rem; border-radius:1rem; background:#ff5fa8; overflow:hidden; margin:.8rem 0 .3rem; }
+.party .pull i { display:block; height:100%; background:#3d8bff; border-right:5px solid var(--gold); box-sizing:border-box; transition:width .8s; }
+.party .teams .card { border-top:6px solid #3d8bff; margin:.2rem 0; min-width:0; }
+.party .teams [data-team=pink] { border-color:#ff5fc8; }
+.party .teams [data-team=orange] { border-color:#ff8512; }
+.party .teams [data-team=turquoise] { border-color:#18d1c9; }
+.party .teams [data-team=green] { border-color:#3ddc84; }
+.party .aud-box { border-top: 6px solid var(--gold); }
+.party .aud-bar { display:grid; grid-template-columns:repeat(auto-fit, minmax(5.6rem, 1fr)); gap:.45rem; margin:.6rem 0; }
+.party .aud-react { margin:0; padding:.6rem .4rem; font-size:.92rem; border-radius:1.1rem; background:#65225e; color:var(--cream); box-shadow:none; }
+.party .aud-react:active { background:var(--gold); color:var(--plum); }
+.party .aud-poll { margin-top:.8rem; padding-top:.6rem; border-top:1px solid #72316b; }
+.party .aud-opt { margin:.35rem 0; padding:.75rem; font-size:1rem; background:#65225e; color:var(--cream); box-shadow:none; text-align:left; }
+.party .aud-opt.aud-picked { background:var(--gold); color:var(--plum); outline:2px solid var(--cream); }
+.party .aud-opt:disabled { opacity:.85; cursor:default; }
+.party .aud-box button { min-height: 48px; overflow-wrap: anywhere; }
+.party button:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
+.party .championship .table .row { grid-template-columns: 4.3rem minmax(0,1fr) auto; align-items: center; font-variant-numeric: tabular-nums; }
+.party .championship .row b { white-space: nowrap; }
+.party .championship .row span:last-child { font-size: .86rem; text-align: right; }
+@media (max-width: 420px) {
+    .party .championship .table .row { grid-template-columns: 4rem minmax(0,1fr); gap: .15rem .5rem; }
+    .party .championship .row span:last-child { grid-column: 2; text-align: left; color: var(--cream); }
+}
+.party .aud-energy { height:.85rem; border-radius:1rem; background:#602052; overflow:hidden; margin:.5rem 0; }
+.party .aud-energy i { display:block; height:100%; background:linear-gradient(90deg, #ff4da6, #ffd00a); transition:width .4s; }
+@media (prefers-reduced-motion: reduce) { .party .aud-energy i { transition:none; } }
+.party .teams [data-team=purple] { border-color:#b07bff; }
+.party .teams p { margin:.35rem 0; font-size:.95rem; }
+.party .table .row { display:grid; grid-template-columns:1.6rem minmax(5.5rem,1fr) minmax(0,auto); gap:.5rem; padding:.5rem .2rem .5rem .6rem; border-left:5px solid var(--singer); margin:.35rem 0; }
+.party .table .me { background:#65225e; border-radius:.4rem; font-weight:800; }
+.party .table .out { opacity:.65; }
+.party .coop-box { margin:10px 0; padding:10px 12px; border-radius:14px; background:rgba(24,209,201,.08); border:1px solid rgba(255,208,10,.35); }
+.party .coop-bar { height:12px; border-radius:999px; background:rgba(255,255,255,.14); overflow:hidden; margin:4px 0 8px; }
+.party .coop-bar i { display:block; height:100%; background:linear-gradient(90deg,#ff4da6,#ffd00a); transition:width .25s ease; }
+.party .coop-stat { font-weight:700; color:#ffebc9; margin:4px 0; }
+.party .coop-obj { font-size:.9rem; color:#e1bbd6; margin:2px 0; }
+.party .coop-rating { font-weight:700; color:#ffd00a; margin:6px 0 2px; }
+.party .coop-awards { font-size:.88rem; color:#18d1c9; margin:2px 0; }
+@media (prefers-reduced-motion: reduce) { .party .pull i, .party .coop-bar i { transition:none; } }

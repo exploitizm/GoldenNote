@@ -1,0 +1,12 @@
+FFmpeg (https://ffmpeg.org): avcodec, avfilter, avformat, avutil, swresample, swscale
+Copyright (c) 2000-2026 the FFmpeg developers
+
+This build was configured with --enable-gpl --enable-version3 and is therefore under the
+GNU General Public License, version 3 or (at your option) any later version. The text is
+in LICENSE, one folder up.
+
+Most of FFmpeg by itself is under the GNU Lesser General Public License, version 2.1 or
+later (LGPL-2.1.txt); some files are under the GPL, version 2 or later (GPL-2.txt), and
+some under MIT/X11/BSD-style licences. FFmpeg's source code names the authors and the
+licence at the top of every file; its LICENSE.md lists them. The library is distributed
+in the hope that it will be useful, but WITHOUT ANY WARRANTY.

@@ -1,0 +1,20 @@
+#TITLE:Example Three
+#ARTIST:Fixture Fingerprint
+#COMMENT:Original PS5Karoke test chart; made-up lyrics and metadata.
+#VIDEO:v=PKfpExampl3
+#BPM:187.5
+#GAP:500
+#VIDEOGAP:2
+#RELATIVE:yes
+#P1:Ada
+#P2:Bo
+P1
+: 0 4 60 Left
+: 4 4 64  side
+- 10 12
+: 0 8 67 Again
+P2
+: 2 4 48 Right
+- 8 12
+* 0 6 55 too
+E

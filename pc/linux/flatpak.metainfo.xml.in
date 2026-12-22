@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- GoldenNote - Desktop catalogue entry for the Flatpak bundle.
+     Copyright (C) 2026 GoldenNote contributors
+     SPDX-License-Identifier: CC0-1.0 -->
+<component type="desktop-application">
+    <id>@ID@</id>
+    <name>GoldenNote</name>
+    <summary>Sing karaoke with live pitch scoring</summary>
+    <metadata_license>CC0-1.0</metadata_license>
+    <project_license>GPL-3.0-or-later</project_license>
+    <developer id="io.github.exploitizm">
+        <name>GoldenNote contributors</name>
+    </developer>
+    <description>
+        <p>Follow the lyrics and notes on screen and see how closely your pitch matches the song.
+        Sing solo or with up to three friends using microphones or phones.</p>
+        <p>Browse the community catalogue or add UltraStar charts to your GoldenNote songs folder.
+        Video playback requires an internet connection.</p>
+    </description>
+    <launchable type="desktop-id">@ID@.desktop</launchable>
+    <categories><category>Game</category><category>Music</category></categories>
+    <releases><release version="@VERSION@" date="@DATE@"/></releases>
+</component>
