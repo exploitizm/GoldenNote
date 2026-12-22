@@ -6,7 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 python3 tools/licences.py check
 version=$(python3 tools/desktop-version.py)
-local_windows=$(cd /mnt/c && cmd.exe /c 'echo %LOCALAPPDATA%' | tr -d '\r')
+local_windows=$(cd /mnt/c && /mnt/c/Windows/System32/cmd.exe /c 'echo %LOCALAPPDATA%' | tr -d '\r')
 local_dir=$(wslpath -u "$local_windows")
 compiler=${ISCC:-"$local_dir/Programs/Inno Setup 6/ISCC.exe"}
 if [[ ! -x $compiler && -z ${ISCC:-} ]]; then

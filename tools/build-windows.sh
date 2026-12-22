@@ -17,7 +17,7 @@ root=$PWD
 target=${1:-package}
 case $target in package | tests | smoke) ;; *) echo "unknown target: $target" >&2; exit 2 ;; esac
 msys=${MSYS2:-/mnt/c/msys64}
-packages=(gcc ninja pkgconf SDL3 ffmpeg dav1d curl openssl)
+packages=(gcc ninja pkgconf sdl3 ffmpeg dav1d curl openssl)
 if [[ ! -x $msys/usr/bin/bash.exe ]]; then
     echo "MSYS2 is missing in $msys (https://www.msys2.org). Then, in its own window:" >&2
     echo "  pacman -S ${packages[*]/#/mingw-w64-x86_64-}" >&2

@@ -377,7 +377,7 @@ jobs:
           $bash = 'C:\msys64\usr\bin\bash.exe'
           & $bash -lc 'pacman --noconfirm -Syuu'
           & $bash -lc 'pacman --noconfirm -Syuu'
-          & $bash -lc 'pacman --noconfirm --needed -S mingw-w64-x86_64-{gcc,ninja,pkgconf,SDL3,ffmpeg,dav1d,curl,openssl}'
+          & $bash -lc 'pacman --noconfirm --needed -S mingw-w64-x86_64-{gcc,ninja,pkgconf,sdl3,ffmpeg,dav1d,curl,openssl}'
           exit $LASTEXITCODE
 
       - name: Set up WSL
