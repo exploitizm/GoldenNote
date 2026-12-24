@@ -7,7 +7,7 @@ Toolchain and renders through Piglet (OpenGL ES 2.0). The PS5 remains the main t
 
 - **A jailbroken PS4** (firmware 5.05, 6.72, 9.00, 11.00, or another firmware supported by
   GoldHEN) with FTP and package installation enabled.
-- **Two graphics modules from your own PS4:**
+- **Two graphics modules** ([how to get them](#getting-the-two-graphics-modules)):
   - `libScePigletv2VSH.sprx`
   - `libSceShaccVSH.sprx`
 
@@ -15,6 +15,42 @@ Toolchain and renders through Piglet (OpenGL ES 2.0). The PS5 remains the main t
   package. **They are a pair** and must come from the same place: the console's own Piglet does
   not work together with another shader compiler. A pair known to work (with another program, on a
   PS4 Pro) has 744,208 and 10,394,272 bytes.
+
+## Getting the two graphics modules
+
+Piglet is Sony's OpenGL ES library. The copy in the console's own firmware lacks a matching shader
+compiler, so homebrew that draws with OpenGL ES uses a separate pair of modules.
+
+**If another homebrew with this pair already runs on your PS4**, such as the Super Mario 64 or Ship
+of Harkinian port, look in `/data/self/system/common/lib/` over FTP. If both files are there,
+GoldenNote finds them by itself and you can skip step 1 of the installation.
+
+**Otherwise, copy them out of RetroArch on your PS4:**
+
+1. Install RetroArch for PS4 and start it. Leave it running.
+2. Connect to the PS4 with an FTP client set to **binary mode** (in FileZilla: *Transfer → Transfer
+   type → Binary*).
+3. Under `/mnt/sandbox/`, open the folder of the running RetroArch and find `sce_module` inside it.
+   It is there only while RetroArch runs.
+4. Download `libScePigletv2VSH.sprx` and `libSceShaccVSH.sprx`, both from that folder.
+
+This way is described for RetroArch R4 in the
+[orbisdev guide](https://github.com/OpenPS4/guide-to-install-orbisdev#requirements). We have not
+tested it with GoldenNote, and other RetroArch versions may hold different files.
+
+**Check both files on your PC before you use them.** This pair is listed by the
+[Ship of Harkinian PS4 port](https://github.com/alechurri/shipofharkinian-ps4/blob/main/docs/INSTALL.md):
+
+| File | Bytes | SHA-256 |
+|---|---|---|
+| `libScePigletv2VSH.sprx` | 744,208 | `69d6b3adc85b6edf5208b7f18fad3b2638ae7c4648f78880877bae3aa4202efd` |
+| `libSceShaccVSH.sprx` | 10,394,272 | `0a64982b0d7e33701745ab5180a1d314c11980215e418d14e868c75de3ca1e12` |
+
+On Windows, `Get-FileHash <file>` in PowerShell shows the SHA-256; on Linux, `sha256sum <file>`. A
+different value means another version or a damaged copy: download the file again in binary mode. A
+different but intact pair may work too.
+
+Please don't ask for these files in our issues or attach them there.
 
 ## How to install
 
@@ -31,6 +67,9 @@ and the system does not install one over the other. Your songs and modules in `/
    The order: the package itself, `/data/GoldenNote/modules/`, `/data/PS4Karoke/modules/`, `/data/PS5Karoke/modules/`,
    `/data/piglet/`, `/data/self/system/common/lib/`, and the console's own folder last. Both
    modules are always taken from one folder; a folder with only one of them is passed over.
+
+   Upload in binary mode here, too: text or automatic mode damages the files. The Ship of Harkinian
+   port also reports damaged copies from WinSCP and recommends FileZilla.
 
    If the game can't start, a system notification says why, and the game closes by itself.
 
@@ -108,6 +147,7 @@ line, that step crashed or never came back.**
 | Is time measured rightly? | `clock check`: *game* and *libc++* must say about 100 ms |
 | Are file sizes right? | `file size check`: three equal numbers |
 | Which graphics modules, how large? | `looking in ...`, `-> loading ... (N bytes)` |
+| Is a graphics module missing or damaged? | `FAILED` after `-> loading ...`: `0x80020002` means the file is not there, `0x8002000D` usually a damaged copy |
 | How much memory is free? | `memory before Piglet`, `memory with Piglet running` |
 | Which configuration of Piglet works? | the last `configuration N` before `ok: eglGetDisplay` |
 | Does Piglet show anything at all? | `ok: first picture: one colour, no shader` |
